@@ -331,7 +331,7 @@
             note.textContent = "Local preview ready. Your file has not been uploaded to a server.";
             target.appendChild(note);
         };
-        window.generateTrial = (kind) => {
+        window.generateTrial = async (kind) => {
             const isImage = kind === "Image Generation";
             const prompt = document.getElementById(isImage ? "image-prompt" : "edit-prompt");
             const output = document.getElementById(isImage ? "image-result" : "media-preview-container");
@@ -340,25 +340,61 @@
                 prompt && prompt.focus();
                 return;
             }
-            if (!isImage && !document.getElementById("media-upload").files.length) {
-                alert("Please upload an image or video first.");
+            if (!isImage) {
+                if (!document.getElementById("media-upload").files.length) {
+                    alert("Please upload an image or video first.");
+                    return;
+                }
+                output.innerHTML = "";
+                const notice = document.createElement("p");
+                notice.className = "text-sm text-cyan-300 text-center";
+                notice.textContent = "Media preview is ready. AI video editing is not connected yet; no fake output was created.";
+                output.appendChild(notice);
                 return;
             }
+            const button = document.querySelector('button[onclick="generateTrial(\\'Image Generation\\')"]');
+            if (button) { button.disabled = true; button.dataset.originalText = button.textContent; button.textContent = "Generating…"; }
             output.innerHTML = "";
-            const title = document.createElement("p");
-            title.className = "text-sm font-bold text-cyan-300 mb-2";
-            title.textContent = "Prompt prepared — AI provider required";
-            const detail = document.createElement("p");
-            detail.className = "text-xs text-gray-300 text-center leading-relaxed";
-            detail.textContent = "Your prompt is ready, but image/video generation is not connected yet. Connect a trusted AI provider and server-side API key to enable real generation. No fake render or credit deduction was made.";
-            const copy = document.createElement("button");
-            copy.className = "mt-4 px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold";
-            copy.textContent = "Copy prompt";
-            copy.onclick = async () => {
-                try { await navigator.clipboard.writeText(prompt.value); copy.textContent = "Copied"; }
-                catch { copy.textContent = "Select and copy the prompt"; }
-            };
-            output.append(title, detail, copy);
+            const status = document.createElement("p");
+            status.className = "text-sm text-cyan-300 text-center";
+            status.textContent = "Connecting to the configured image service…";
+            output.appendChild(status);
+            try {
+                const response = await fetch("/api/generate-image", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ prompt: prompt.value.trim() })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.error || "Image generation service is unavailable.");
+                if (!data.image || !data.image.startsWith("data:image/")) throw new Error("The service returned an invalid image.");
+                output.innerHTML = "";
+                const image = document.createElement("img");
+                image.src = data.image;
+                image.alt = "AI generated image";
+                image.className = "max-h-[520px] max-w-full rounded-2xl object-contain";
+                output.appendChild(image);
+                const save = document.createElement("a");
+                save.href = data.image;
+                save.download = "movexa-generated.png";
+                save.textContent = "Save generated image";
+                save.className = "mt-4 px-5 py-3 rounded-xl bg-purple-600 text-white text-xs font-bold";
+                output.appendChild(save);
+                if (data.revisedPrompt) {
+                    const caption = document.createElement("p");
+                    caption.className = "mt-3 text-xs text-gray-400";
+                    caption.textContent = "Provider prompt: " + data.revisedPrompt;
+                    output.appendChild(caption);
+                }
+            } catch (error) {
+                output.innerHTML = "";
+                const message = document.createElement("p");
+                message.className = "text-sm text-amber-300 text-center";
+                message.textContent = error.message || "Image generation is not available on this hosting setup.";
+                output.appendChild(message);
+            } finally {
+                if (button) { button.disabled = false; button.textContent = button.dataset.originalText || "Generate Image Now"; }
+            }
         };
         window.copyWallet = () => alert("Checkout is not connected yet. No wallet address is configured and no payment should be sent.");
         window.payWithWallet = () => alert("Payments are disabled until a verified payment provider and secure order confirmation are configured.");
