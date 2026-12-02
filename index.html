@@ -259,50 +259,115 @@
                 </div>
             </div>
 
-            <!-- Pricing Tab (Binance Dedicated) -->
+            <!-- Pricing & access -->
             <div id="tab-pricing" class="tab-content hidden space-y-8">
                 <div class="text-center max-w-2xl mx-auto space-y-3">
-                    <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-yellow-400 text-xs font-black border border-amber-500/30 uppercase tracking-widest">
-                        💎 Direct Binance Crypto Checkout
-                    </span>
-                    <h2 class="text-3xl lg:text-5xl font-black text-white">Choose Plan & Pay Direct</h2>
-                    <p class="text-gray-300 text-sm">Send exact USDT / Crypto amount to our verified wallet address below to activate full access.</p>
+                    <span class="px-4 py-1.5 rounded-full bg-amber-500/10 text-yellow-400 text-xs font-black border border-amber-500/30 uppercase tracking-widest">MOVEXA AI plans</span>
+                    <h2 class="text-3xl lg:text-5xl font-black text-white">Choose your creative workspace</h2>
+                    <p class="text-gray-300 text-sm">Plans are previews for now. No payment is collected until a verified checkout provider is connected.</p>
                 </div>
-
-                <!-- Wallet Box Banner -->
-                <div class="glass-panel p-6 rounded-3xl max-w-2xl mx-auto border-2 border-amber-500/50 bg-cardBg/90 space-y-3 glass-card-glow">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-yellow-400 uppercase tracking-wider flex items-center space-x-2">
-                            <i class="fa-solid fa-wallet text-base"></i>
-                            <span>Official Binance Wallet Address (USDT / BSC / ETH):</span>
-                        </span>
-                        <button onclick="copyWallet()" class="px-4 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-125 rounded-xl text-xs font-black transition text-white shadow-md">
-                            <i class="fa-solid fa-copy"></i> Copy Address
-                        </button>
-                    </div>
-                    <div class="bg-darkBg p-4 rounded-2xl border border-purple-500/30 mono-font text-xs text-neonCyan font-bold break-all select-all tracking-wider text-center">
-                        0xfd3519f35636ffd56d691170021da96e61457cc8
-                    </div>
-                </div>
-
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 max-w-4xl mx-auto">
-                    <!-- Pro Creator Plan ($41) -->
-                    <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between border-2 border-amber-500/70 glass-card-glow relative overflow-hidden">
-                        <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-500 to-yellow-500 text-black text-[10px] font-black px-4 py-1 rounded-bl-2xl uppercase tracking-wider">MOST POPULAR</div>
-                        <div>
-                            <h3 class="text-2xl font-black mb-2 text-yellow-400">Pro Creator</h3>
-                            <p class="text-gray-400 text-xs mb-4">Unlimited Image-to-Video conversion & editing with zero queue time.</p>
-                            <div class="text-4xl font-black mb-6 text-white">$41 <span class="text-xs text-gray-400 font-normal">/ month</span></div>
-                            <ul class="space-y-3 text-sm text-gray-300 mb-8 font-semibold">
-                                <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-yellow-400"></i><span>Unlimited Image & Video Upload Edits</span></li>
-                                <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-yellow-400"></i><span>Full Image-to-Video Animation Studio</span></li>
-                                <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-yellow-400"></i><span>Priority AI Processing Speed (4K)</span></li>
-                            </ul>
-                        </div>
-                        <button onclick="payWithWallet('Pro Creator', 41)" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 text-black font-black text-xs uppercase tracking-widest hover:brightness-110 transition shadow-lg shadow-amber-500/20">
-                            Pay $41 via Binance Wallet
-                        </button>
+                    <div class="glass-panel p-8 rounded-3xl border border-purple-500/40">
+                        <h3 class="text-2xl font-black mb-2 text-white">Starter</h3>
+                        <p class="text-gray-400 text-sm mb-4">Explore the workspace and preview your media locally.</p>
+                        <div class="text-4xl font-black mb-6 text-white">Free</div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8"><li>✓ Local image and video preview</li><li>✓ Prompt workspace</li><li>✓ Project tools in this browser</li></ul>
+                        <button onclick="switchTab('image-studio')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 to-cyan-500 font-black text-xs uppercase tracking-widest">Open Studio</button>
                     </div>
+                    <div class="glass-panel p-8 rounded-3xl border-2 border-amber-500/60">
+                        <h3 class="text-2xl font-black mb-2 text-yellow-400">Creator Pro</h3>
+                        <p class="text-gray-400 text-sm mb-4">For creators who need connected image and video generation services.</p>
+                        <div class="text-4xl font-black mb-6 text-white">Coming soon</div>
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8"><li>AI image generation integration</li><li>AI video generation integration</li><li>Cloud projects and account sync</li></ul>
+                        <button disabled class="w-full py-4 rounded-2xl bg-gray-700 text-gray-300 font-black text-xs uppercase tracking-widest cursor-not-allowed">Checkout not connected</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
-                    <!-- Basic Boost Plan ($14) -->
-                    <div class="glass-panel p-8 rounded-3xl flex flex-col justify-between 
+    <script>
+    (() => {
+        "use strict";
+        let currentObjectUrl = null;
+        const tabs = ["home", "image-studio", "video-studio", "pricing"];
+        window.switchTab = (name) => {
+            tabs.forEach((tab) => {
+                const panel = document.getElementById("tab-" + tab);
+                if (panel) panel.classList.toggle("hidden", tab !== name);
+            });
+            document.querySelectorAll(".sidebar-item").forEach((button) => {
+                button.classList.toggle("active", (button.getAttribute("onclick") || "").includes("'" + name + "'"));
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+        window.previewMedia = (event) => {
+            const file = event.target.files && event.target.files[0];
+            const target = document.getElementById("media-preview-container");
+            const label = document.getElementById("upload-label");
+            if (!file || !target) return;
+            if (file.size > 50 * 1024 * 1024) {
+                alert("Please choose a file smaller than 50 MB.");
+                event.target.value = "";
+                return;
+            }
+            if (!file.type.startsWith("image/") && !file.type.startsWith("video/")) {
+                alert("Please choose an image or video file.");
+                event.target.value = "";
+                return;
+            }
+            if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+            currentObjectUrl = URL.createObjectURL(file);
+            label.textContent = file.name;
+            target.innerHTML = "";
+            const media = document.createElement(file.type.startsWith("video/") ? "video" : "img");
+            media.src = currentObjectUrl;
+            media.className = "max-h-80 max-w-full rounded-xl object-contain";
+            if (media.tagName === "VIDEO") { media.controls = true; media.playsInline = true; }
+            media.alt = "Local media preview";
+            target.appendChild(media);
+            const note = document.createElement("p");
+            note.className = "text-xs text-cyan-300 text-center";
+            note.textContent = "Local preview ready. Your file has not been uploaded to a server.";
+            target.appendChild(note);
+        };
+        window.generateTrial = (kind) => {
+            const isImage = kind === "Image Generation";
+            const prompt = document.getElementById(isImage ? "image-prompt" : "edit-prompt");
+            const output = document.getElementById(isImage ? "image-result" : "media-preview-container");
+            if (!prompt || !prompt.value.trim()) {
+                alert("Please enter a prompt first.");
+                prompt && prompt.focus();
+                return;
+            }
+            if (!isImage && !document.getElementById("media-upload").files.length) {
+                alert("Please upload an image or video first.");
+                return;
+            }
+            output.innerHTML = "";
+            const title = document.createElement("p");
+            title.className = "text-sm font-bold text-cyan-300 mb-2";
+            title.textContent = "Prompt prepared — AI provider required";
+            const detail = document.createElement("p");
+            detail.className = "text-xs text-gray-300 text-center leading-relaxed";
+            detail.textContent = "Your prompt is ready, but image/video generation is not connected yet. Connect a trusted AI provider and server-side API key to enable real generation. No fake render or credit deduction was made.";
+            const copy = document.createElement("button");
+            copy.className = "mt-4 px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold";
+            copy.textContent = "Copy prompt";
+            copy.onclick = async () => {
+                try { await navigator.clipboard.writeText(prompt.value); copy.textContent = "Copied"; }
+                catch { copy.textContent = "Select and copy the prompt"; }
+            };
+            output.append(title, detail, copy);
+        };
+        window.copyWallet = () => alert("Checkout is not connected yet. No wallet address is configured and no payment should be sent.");
+        window.payWithWallet = () => alert("Payments are disabled until a verified payment provider and secure order confirmation are configured.");
+        document.addEventListener("DOMContentLoaded", () => {
+            switchTab("home");
+            const upload = document.getElementById("media-upload");
+            if (upload) upload.addEventListener("change", previewMedia);
+        });
+    })();
+    </script>
+</body>
+</html>
