@@ -364,8 +364,6 @@
         window.payWithWallet = () => alert("Payments are disabled until a verified payment provider and secure order confirmation are configured.");
         document.addEventListener("DOMContentLoaded", () => {
             switchTab("home");
-            const upload = document.getElementById("media-upload");
-            if (upload) upload.addEventListener("change", previewMedia);
         });
     })();
     </script>
