@@ -126,10 +126,16 @@
             </button>
             <div class="flex items-center space-x-3 bg-cardBg/90 px-4 py-2 rounded-xl border border-purple-500/30">
                 <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-500 flex items-center justify-center font-extrabold text-white text-xs">M</div>
-                <span class="font-bold text-xs tracking-wide hidden sm:inline text-purple-200" id="user-status">Free Trial (1 Credit)</span>
+                <span class="font-bold text-xs tracking-wide hidden sm:inline text-purple-200" id="user-status">Local Workspace</span>
             </div>
         </div>
     </header>
+    <nav class="md:hidden grid grid-cols-4 gap-2 px-3 py-3 glass-panel border-b border-purple-500/20 z-40">
+        <button onclick="switchTab('home')" class="rounded-lg px-2 py-2 text-[10px] font-bold bg-purple-600/30">Home</button>
+        <button onclick="switchTab('image-studio')" class="rounded-lg px-2 py-2 text-[10px] font-bold bg-purple-600/20">Images</button>
+        <button onclick="switchTab('video-studio')" class="rounded-lg px-2 py-2 text-[10px] font-bold bg-purple-600/20">Media</button>
+        <button onclick="switchTab('pricing')" class="rounded-lg px-2 py-2 text-[10px] font-bold bg-purple-600/20">Plans</button>
+    </nav>
 
     <div class="flex flex-1 overflow-hidden z-10">
         
@@ -150,13 +156,13 @@
                 </button>
                 <button onclick="switchTab('pricing')" class="sidebar-item w-full flex items-center space-x-3 px-4 py-3.5 rounded-xl transition font-bold text-yellow-400 hover:bg-yellow-500/10">
                     <i class="fa-solid fa-wallet text-lg w-6"></i>
-                    <span class="hidden md:inline">Pricing & Binance</span>
+                    <span class="hidden md:inline">Plans</span>
                 </button>
             </nav>
             
             <div class="p-4 rounded-2xl bg-gradient-to-b from-purple-950/60 to-darkBg border border-purple-500/30 text-center">
-                <p class="text-[11px] text-neonCyan font-bold uppercase tracking-wider mb-1">Engine v3.5 Turbo</p>
-                <p class="text-[10px] text-gray-400">Direct Crypto Gateway Active</p>
+                <p class="text-[11px] text-neonCyan font-bold uppercase tracking-wider mb-1">Studio Preview</p>
+                <p class="text-[10px] text-gray-400">AI provider connection required</p>
             </div>
         </aside>
 
@@ -180,7 +186,7 @@
                         <div class="pt-4 flex flex-wrap gap-4">
                             <button onclick="switchTab('video-studio')" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 font-black text-sm uppercase tracking-wider hover:brightness-125 transition shadow-lg shadow-purple-600/40 flex items-center space-x-3">
                                 <i class="fa-solid fa-cloud-arrow-up"></i>
-                                <span>Upload & Animate (1 Free Credit)</span>
+                                <span>Open Media Studio</span>
                             </button>
                             <button onclick="switchTab('pricing')" class="px-8 py-4 rounded-2xl bg-cardBg border border-amber-500/50 text-yellow-400 font-bold text-sm hover:bg-amber-500/10 transition flex items-center space-x-3">
                                 <i class="fa-solid fa-gem"></i>
@@ -352,7 +358,7 @@
                 output.appendChild(notice);
                 return;
             }
-            const button = document.querySelector('button[onclick="generateTrial(\\'Image Generation\\')"]');
+            const button = document.querySelector('#tab-image-studio button[onclick^="generateTrial"]');
             if (button) { button.disabled = true; button.dataset.originalText = button.textContent; button.textContent = "Generating…"; }
             output.innerHTML = "";
             const status = document.createElement("p");
